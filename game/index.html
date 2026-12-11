@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <h1>⛰ When the Mountain Calls</h1>
+  <span class="sub">ASCII roguelike · 9 regions · 1 quest · telegraphed foes</span>
+  <span class="row"><label>Seed <input id="seedInput" size="10"></label>
+  <button id="newRun">New run</button><button id="sameSeed">Restart seed</button></span>
+</header>
+<main>
+  <div class="left">
+    <div id="board" aria-label="game map"></div>
+    <div class="card"><h2>How to play</h2>
+      Move <kbd>WASD</kbd>/<kbd>←↑↓→</kbd>/<kbd>HJKL</kbd> · bump an enemy to strike &amp; push it ·
+      <kbd>.</kbd> wait · <kbd>Q</kbd> berry (+2 HP) · <kbd>T</kbd> throw stone ·
+      <kbd>R</kbd> restart · <kbd>N</kbd> new seed.<br>
+      Push foes into <b>_</b> chasms and <b>*</b> braziers, or onto ice <b>~</b>.
+      Ice slides you unless you carry an ice axe. A rope crosses chasms. A lantern lights the dark.
+      Finish the quest at the Summit, then cross the changed pass back to the Trailhead exit <b>&gt;</b>.
+      Death ends the run.
+    </div>
+    <div class="credits">Credits: original ASCII art, text and code created for this entry; no external asset packs, fonts, images or network resources are used.</div>
+  </div>
+  <div class="side">
+    <div class="card"><h2>Adventurer</h2><div id="status"></div><div id="gear"></div></div>
+    <div class="card"><h2>Quest</h2><div id="quest"></div></div>
+    <div class="card"><h2>Region</h2><div id="minimap"></div><div id="regionName"></div></div>
+    <div class="card"><h2>Enemy intents — plan around them</h2><div id="intents"></div></div>
+    <div class="card"><h2>Log</h2><div id="log"></div></div>
+  </div>
+</main>
+<div id="overlay"><div class="box"><h2 id="ovTitle"></h2><p id="ovText"></p>
+  <p><button id="ovRetry">Run it again (R)</button> <button id="ovNew">New seed (N)</button></p></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
